@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #111118;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a3a;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #7c3aed;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500
+           text-white font-semibold px-6 py-3 rounded-xl transition-all duration-200
+           disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:from-violet-600 disabled:hover:to-indigo-600
+           shadow-lg shadow-violet-900/30 hover:shadow-violet-700/40 active:scale-[0.98];
+  }
+  .input-base {
+    @apply bg-[#1a1a26] border border-[#2a2a3a] rounded-xl px-4 py-3
+           text-slate-100 placeholder-slate-500
+           focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500/50
+           transition-all duration-150 w-full;
+  }
+  .card {
+    @apply bg-[#1a1a26] border border-[#2a2a3a] rounded-2xl;
+  }
+  .label {
+    @apply text-xs font-medium text-slate-400 uppercase tracking-wide mb-1.5 block;
+  }
+}
+
+/* Gradient noise background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(124, 58, 237, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 90%, rgba(79, 70, 229, 0.06) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Shimmer animation for loading skeleton */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    #1a1a26 0%,
+    #2a2a3a 50%,
+    #1a1a26 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s linear infinite;
+}

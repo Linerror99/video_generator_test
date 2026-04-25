@@ -1,0 +1,59 @@
+# ─── Terraform ───────────────────────────────────────────────────────────────
+terraform/.terraform/
+# .terraform.lock.hcl est volontairement tracké (fixe les versions providers)
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup
+terraform/*.tfvars
+terraform/override.tf
+terraform/override.tf.json
+
+# ─── Frontend ────────────────────────────────────────────────────────────────
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env.*.local
+
+# ─── Python / Backend ────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# ─── Docker ──────────────────────────────────────────────────────────────────
+.dockerignore
+
+# ─── Modèles (trop lourds pour git) ─────────────────────────────────────────
+*.safetensors
+*.bin
+*.gguf
+*.pt
+*.pth
+
+# ─── Vidéos générées ─────────────────────────────────────────────────────────
+*.mp4
+*.avi
+*.mov
+*.webm
+
+# ─── OS / Éditeurs ───────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ─── Credentials / Secrets ───────────────────────────────────────────────────
+*.json
+!package.json
+!package-lock.json
+gcloud-key*.json
+service-account*.json
